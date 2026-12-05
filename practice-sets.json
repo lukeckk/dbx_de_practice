@@ -18,7 +18,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q2",
@@ -33,7 +33,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q3",
@@ -48,7 +48,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q4",
@@ -63,7 +63,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q5",
@@ -78,7 +78,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q6",
@@ -93,7 +93,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q7",
@@ -108,7 +108,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s1q8",
@@ -123,7 +123,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q9",
@@ -138,7 +138,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q10",
@@ -153,7 +153,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q11",
@@ -168,7 +168,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q12",
@@ -183,7 +183,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q13",
@@ -198,7 +198,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q14",
@@ -213,7 +213,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q15",
@@ -228,7 +228,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q16",
@@ -243,7 +243,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q17",
@@ -258,7 +258,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q18",
@@ -273,7 +273,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q19",
@@ -288,7 +288,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q20",
@@ -303,7 +303,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q21",
@@ -318,7 +318,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q22",
@@ -333,7 +333,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s1q23",
@@ -348,7 +348,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q24",
@@ -363,7 +363,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q25",
@@ -378,7 +378,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q26",
@@ -393,7 +393,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q27",
@@ -408,7 +408,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q28",
@@ -423,7 +423,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q29",
@@ -438,7 +438,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q30",
@@ -453,7 +453,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q31",
@@ -468,7 +468,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q32",
@@ -483,7 +483,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q33",
@@ -498,7 +498,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q34",
@@ -513,7 +513,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q35",
@@ -528,7 +528,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q36",
@@ -543,7 +543,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q37",
@@ -558,7 +558,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s1q38",
@@ -573,7 +573,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q39",
@@ -588,7 +588,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q40",
@@ -603,7 +603,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q41",
@@ -618,7 +618,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q42",
@@ -633,7 +633,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q43",
@@ -648,7 +648,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q44",
@@ -663,7 +663,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q45",
@@ -678,7 +678,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q46",
@@ -693,7 +693,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q47",
@@ -708,7 +708,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q48",
@@ -723,7 +723,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q49",
@@ -738,7 +738,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s1q50",
@@ -753,7 +753,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s1q51",
@@ -768,7 +768,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q52",
@@ -783,7 +783,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s1q53",
@@ -798,7 +798,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q54",
@@ -813,7 +813,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q55",
@@ -828,7 +828,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q56",
@@ -843,7 +843,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s1q57",
@@ -858,7 +858,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q58",
@@ -873,7 +873,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s1q59",
@@ -888,7 +888,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s1q60",
@@ -903,7 +903,232 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
+        },
+        {
+          "id": "s1-sec3-q1",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Window functions",
+          "prompt": "A data engineering team is working with sales. An analyst needs a running total of sales for each account ordered by event date, while retaining every input row. Which SQL pattern fits?",
+          "choices": [
+            "GROUP BY account_id",
+            "SUM(sales) OVER (PARTITION BY account_id ORDER BY event_time)",
+            "DISTINCT account_id",
+            "A global LIMIT"
+          ],
+          "answer": 1,
+          "explanation": "A window aggregate computes a value across related rows while preserving row-level output. Partitioning by account and ordering by event time defines the running sequence.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-window"
+        },
+        {
+          "id": "s1-sec3-q2",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "VARIANT parsing",
+          "prompt": "A data engineering team is working with customers. A JSON payload has optional, changing fields. The team wants to retain semi-structured values and extract a typed field when present. Which approach is appropriate?",
+          "choices": [
+            "Store the payload as VARIANT and use supported variant functions such as variant_get",
+            "Cast every payload to a fixed-width integer",
+            "Use a watermark to parse JSON",
+            "Create one table per JSON key"
+          ],
+          "answer": 0,
+          "explanation": "VARIANT is designed to represent semi-structured data. Functions such as parse_json and variant_get support parsing and extracting values; choose casts and handling based on the field shape.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/variant-type"
+        },
+        {
+          "id": "s1-sec3-q3",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Data quality expectations",
+          "prompt": "A data engineering team is working with transactions. A Lakeflow pipeline must discard invalid rows that fail a required constraint while allowing valid records to continue. Which mechanism is designed for this?",
+          "choices": [
+            "A pipeline expectation configured to drop failing records",
+            "A query profile",
+            "A job repair",
+            "A Unity Catalog comment"
+          ],
+          "answer": 0,
+          "explanation": "Lakeflow pipeline expectations define data quality constraints and can be configured to warn, drop records, or fail the update depending on the policy.",
+          "source": "https://docs.databricks.com/aws/en/ldp/expectations"
+        },
+        {
+          "id": "s1-sec3-q4",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "AI functions",
+          "prompt": "A data engineering team is working with sales. A SQL pipeline should classify text using a supported model endpoint and store the result alongside each input row. Which capability should be evaluated?",
+          "choices": [
+            "The ai_query function",
+            "A SQL warehouse alert",
+            "A governed tag",
+            "A cluster log"
+          ],
+          "answer": 0,
+          "explanation": "The guide explicitly includes AI functions such as ai_query for model inference in data pipelines. Check the current function requirements, endpoint support, and permissions before use.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query"
+        },
+        {
+          "id": "s1-sec3-q5",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Join strategy",
+          "prompt": "A data engineering team is working with customers. A large fact table is joined to a small dimension table. The team is investigating the physical execution plan and possible shuffle cost. Which action is appropriate?",
+          "choices": [
+            "Inspect the query profile and Spark plan for join strategy and shuffle",
+            "Add a table comment",
+            "Increase the watermark delay",
+            "Enable a column mask"
+          ],
+          "answer": 0,
+          "explanation": "The exam guide includes advanced joins and query-profile analysis. Inspect the actual plan and profile rather than assuming a join strategy; performance depends on sizes, statistics, and runtime behavior.",
+          "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+        },
+        {
+          "id": "s1-sec7-q1",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Tags and discovery",
+          "prompt": "A data engineering team is working with sales. A catalog user needs to understand a table’s business meaning and sensitivity from Catalog Explorer. Which metadata mechanisms are named in the exam objective?",
+          "choices": [
+            "Unity Catalog tags and comments",
+            "Job parameters only",
+            "A checkpoint and watermark",
+            "A query profile"
+          ],
+          "answer": 0,
+          "explanation": "Unity Catalog tags and comments add metadata to securable objects and can improve discoverability. Tags also have governance use cases; comments provide descriptive context.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+        },
+        {
+          "id": "s1-sec7-q2",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Privilege inheritance",
+          "prompt": "A data engineering team is working with customers. A principal receives a privilege on a catalog. What should an engineer understand before relying on access to child objects?",
+          "choices": [
+            "Unity Catalog privilege inheritance rules and the specific privilege granted",
+            "All privileges are always inherited identically",
+            "Catalog grants only apply to the catalog name and never children",
+            "A comment grants read access"
+          ],
+          "answer": 0,
+          "explanation": "The Unity Catalog permission inheritance model governs how grants on parent securables can apply to descendants. Verify the privilege and object-type rules in the current permissions documentation.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
+        },
+        {
+          "id": "s1-sec7-q3",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Comments vs permissions",
+          "prompt": "A data engineering team is working with transactions. A table owner adds a descriptive comment to a table. What does that action do?",
+          "choices": [
+            "Adds metadata for discovery but does not itself grant a user access",
+            "Grants SELECT to all workspace users",
+            "Creates an ABAC policy",
+            "Changes the table’s storage format"
+          ],
+          "answer": 0,
+          "explanation": "Comments are descriptive metadata; access is controlled through Unity Catalog privileges, ownership, and applicable policies. Metadata should not be confused with authorization.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+        },
+        {
+          "id": "s1-sec7-q4",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Governed tags",
+          "prompt": "A data engineering team is working with sales. A team wants consistent classification labels across governed objects in an account. Which kind of tag is relevant to centralized policy and governance workflows?",
+          "choices": [
+            "Unity Catalog governed tags",
+            "Notebook widget values",
+            "Job run tags only",
+            "SQL aliases"
+          ],
+          "answer": 0,
+          "explanation": "Governed tags are managed through Unity Catalog and can be used to classify securable objects and support tag-based ABAC policy matching.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts"
+        },
+        {
+          "id": "s1-sec7-q5",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Access model",
+          "prompt": "A data engineering team is working with customers. A reviewer asks whether a tag alone grants permission to query a table. What is the accurate response?",
+          "choices": [
+            "No; tags provide metadata/attributes, while access is controlled by grants and applicable policies",
+            "Yes; every tag grants SELECT",
+            "Yes; comments inherit privileges",
+            "No; only workspace admins can query tables"
+          ],
+          "answer": 0,
+          "explanation": "Tags describe attributes and can be inputs to ABAC policies, but merely attaching a tag is not equivalent to granting a privilege.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control"
+        },
+        {
+          "id": "s1-sec9-q1",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Partitioning and grain",
+          "prompt": "A data engineering team is working with sales. A table is small and queries filter on several changing dimensions. What should guide the decision to partition?",
+          "choices": [
+            "Table size, data grain, and query access patterns; avoid reflexive high-cardinality partitioning",
+            "Always partition by every column",
+            "Partition only by a random identifier",
+            "Use one partition per row"
+          ],
+          "answer": 0,
+          "explanation": "The exam objective calls for mapping partitioning to data grain and aligning layout to access patterns. Choose based on workload and table scale; excessive or high-cardinality partitions can create overhead.",
+          "source": "https://docs.databricks.com/aws/en/tables/partitions"
+        },
+        {
+          "id": "s1-sec9-q2",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Clustering and access patterns",
+          "prompt": "A data engineering team is working with customers. A large table is queried with filters on different columns over time. Which table-layout approach should be evaluated for evolving access patterns?",
+          "choices": [
+            "Liquid Clustering",
+            "A fixed partition on every possible filter",
+            "A metric view as a storage layout",
+            "A job repair"
+          ],
+          "answer": 0,
+          "explanation": "Liquid Clustering supports adaptive data organization and is intended to simplify layout management for changing access patterns. Compare it with partitioning and ZORDER using current table and workload guidance.",
+          "source": "https://docs.databricks.com/aws/en/delta/clustering"
+        },
+        {
+          "id": "s1-sec9-q3",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Compaction",
+          "prompt": "A data engineering team is working with transactions. A table has accumulated many small data files, increasing overhead for reads. Which maintenance action should the team consider?",
+          "choices": [
+            "Compaction/OPTIMIZE, with settings appropriate to the table layout",
+            "Add more JSON columns",
+            "Disable all statistics",
+            "Create a row filter"
+          ],
+          "answer": 0,
+          "explanation": "Compaction combines small files to improve file sizes and reduce overhead. The precise optimization approach depends on table type and features such as liquid clustering and predictive optimization.",
+          "source": "https://docs.databricks.com/aws/en/delta/optimize"
+        },
+        {
+          "id": "s1-sec9-q4",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Dimensional modeling",
+          "prompt": "A data engineering team is working with sales. An analytical model needs stable keys for facts and dimensions and efficient slicing by business entities. What modeling approach should be considered?",
+          "choices": [
+            "A dimensional model with fact and dimension tables",
+            "One unstructured text column for all measures",
+            "A separate workspace for each dimension",
+            "A streaming checkpoint as a schema"
+          ],
+          "answer": 0,
+          "explanation": "The guide explicitly includes dimensional models for analytical workloads. Facts represent measurable events and dimensions provide descriptive context; choose the grain and keys to fit the business questions.",
+          "source": "https://docs.databricks.com/aws/en/lakehouse-architecture/data-mesh"
+        },
+        {
+          "id": "s1-sec9-q5",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Metric Views",
+          "prompt": "A data engineering team is working with customers. Several teams need one governed, reusable definition of net revenue for analytics. Which feature named in the guide is designed for reusable metric definitions?",
+          "choices": [
+            "Unity Catalog Metric Views",
+            "A notebook display cell",
+            "A streaming watermark",
+            "A Delta cache"
+          ],
+          "answer": 0,
+          "explanation": "Unity Catalog Metric Views provide governed, reusable metric definitions. Materialized views serve a different purpose: precomputing query results for refreshable performance.",
+          "source": "https://docs.databricks.com/aws/en/metric-views"
         }
       ]
     },
@@ -924,7 +1149,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q2",
@@ -939,7 +1164,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s2q3",
@@ -954,7 +1179,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q4",
@@ -969,7 +1194,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q5",
@@ -984,7 +1209,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q6",
@@ -999,7 +1224,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q7",
@@ -1014,7 +1239,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q8",
@@ -1029,7 +1254,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q9",
@@ -1044,7 +1269,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q10",
@@ -1059,7 +1284,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q11",
@@ -1074,7 +1299,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q12",
@@ -1089,7 +1314,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q13",
@@ -1104,7 +1329,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q14",
@@ -1119,7 +1344,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q15",
@@ -1134,7 +1359,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q16",
@@ -1149,7 +1374,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q17",
@@ -1164,7 +1389,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s2q18",
@@ -1179,7 +1404,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q19",
@@ -1194,7 +1419,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q20",
@@ -1209,7 +1434,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q21",
@@ -1224,7 +1449,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q22",
@@ -1239,7 +1464,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q23",
@@ -1254,7 +1479,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q24",
@@ -1269,7 +1494,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q25",
@@ -1284,7 +1509,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q26",
@@ -1299,7 +1524,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q27",
@@ -1314,7 +1539,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q28",
@@ -1329,7 +1554,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q29",
@@ -1344,7 +1569,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q30",
@@ -1359,7 +1584,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q31",
@@ -1374,7 +1599,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q32",
@@ -1389,7 +1614,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s2q33",
@@ -1404,7 +1629,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q34",
@@ -1419,7 +1644,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q35",
@@ -1434,7 +1659,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q36",
@@ -1449,7 +1674,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q37",
@@ -1464,7 +1689,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q38",
@@ -1479,7 +1704,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q39",
@@ -1494,7 +1719,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q40",
@@ -1509,7 +1734,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q41",
@@ -1524,7 +1749,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q42",
@@ -1539,7 +1764,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q43",
@@ -1554,7 +1779,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q44",
@@ -1569,7 +1794,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q45",
@@ -1584,7 +1809,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q46",
@@ -1599,7 +1824,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q47",
@@ -1614,7 +1839,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s2q48",
@@ -1629,7 +1854,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q49",
@@ -1644,7 +1869,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q50",
@@ -1659,7 +1884,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q51",
@@ -1674,7 +1899,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s2q52",
@@ -1689,7 +1914,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q53",
@@ -1704,7 +1929,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q54",
@@ -1719,7 +1944,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q55",
@@ -1734,7 +1959,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q56",
@@ -1749,7 +1974,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s2q57",
@@ -1764,7 +1989,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s2q58",
@@ -1779,7 +2004,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s2q59",
@@ -1794,7 +2019,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s2q60",
@@ -1809,7 +2034,232 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
+        },
+        {
+          "id": "s2-sec3-q1",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Window functions",
+          "prompt": "A data engineering team is working with inventory. An analyst needs a running total of sales for each account ordered by event date, while retaining every input row. Which SQL pattern fits?",
+          "choices": [
+            "GROUP BY account_id",
+            "SUM(sales) OVER (PARTITION BY account_id ORDER BY event_time)",
+            "DISTINCT account_id",
+            "A global LIMIT"
+          ],
+          "answer": 1,
+          "explanation": "A window aggregate computes a value across related rows while preserving row-level output. Partitioning by account and ordering by event time defines the running sequence.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-window"
+        },
+        {
+          "id": "s2-sec3-q2",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "VARIANT parsing",
+          "prompt": "A data engineering team is working with subscriptions. A JSON payload has optional, changing fields. The team wants to retain semi-structured values and extract a typed field when present. Which approach is appropriate?",
+          "choices": [
+            "Store the payload as VARIANT and use supported variant functions such as variant_get",
+            "Cast every payload to a fixed-width integer",
+            "Use a watermark to parse JSON",
+            "Create one table per JSON key"
+          ],
+          "answer": 0,
+          "explanation": "VARIANT is designed to represent semi-structured data. Functions such as parse_json and variant_get support parsing and extracting values; choose casts and handling based on the field shape.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/variant-type"
+        },
+        {
+          "id": "s2-sec3-q3",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Data quality expectations",
+          "prompt": "A data engineering team is working with shipments. A Lakeflow pipeline must discard invalid rows that fail a required constraint while allowing valid records to continue. Which mechanism is designed for this?",
+          "choices": [
+            "A pipeline expectation configured to drop failing records",
+            "A query profile",
+            "A job repair",
+            "A Unity Catalog comment"
+          ],
+          "answer": 0,
+          "explanation": "Lakeflow pipeline expectations define data quality constraints and can be configured to warn, drop records, or fail the update depending on the policy.",
+          "source": "https://docs.databricks.com/aws/en/ldp/expectations"
+        },
+        {
+          "id": "s2-sec3-q4",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "AI functions",
+          "prompt": "A data engineering team is working with inventory. A SQL pipeline should classify text using a supported model endpoint and store the result alongside each input row. Which capability should be evaluated?",
+          "choices": [
+            "The ai_query function",
+            "A SQL warehouse alert",
+            "A governed tag",
+            "A cluster log"
+          ],
+          "answer": 0,
+          "explanation": "The guide explicitly includes AI functions such as ai_query for model inference in data pipelines. Check the current function requirements, endpoint support, and permissions before use.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query"
+        },
+        {
+          "id": "s2-sec3-q5",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Join strategy",
+          "prompt": "A data engineering team is working with subscriptions. A large fact table is joined to a small dimension table. The team is investigating the physical execution plan and possible shuffle cost. Which action is appropriate?",
+          "choices": [
+            "Inspect the query profile and Spark plan for join strategy and shuffle",
+            "Add a table comment",
+            "Increase the watermark delay",
+            "Enable a column mask"
+          ],
+          "answer": 0,
+          "explanation": "The exam guide includes advanced joins and query-profile analysis. Inspect the actual plan and profile rather than assuming a join strategy; performance depends on sizes, statistics, and runtime behavior.",
+          "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+        },
+        {
+          "id": "s2-sec7-q1",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Tags and discovery",
+          "prompt": "A data engineering team is working with inventory. A catalog user needs to understand a table’s business meaning and sensitivity from Catalog Explorer. Which metadata mechanisms are named in the exam objective?",
+          "choices": [
+            "Unity Catalog tags and comments",
+            "Job parameters only",
+            "A checkpoint and watermark",
+            "A query profile"
+          ],
+          "answer": 0,
+          "explanation": "Unity Catalog tags and comments add metadata to securable objects and can improve discoverability. Tags also have governance use cases; comments provide descriptive context.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+        },
+        {
+          "id": "s2-sec7-q2",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Privilege inheritance",
+          "prompt": "A data engineering team is working with subscriptions. A principal receives a privilege on a catalog. What should an engineer understand before relying on access to child objects?",
+          "choices": [
+            "Unity Catalog privilege inheritance rules and the specific privilege granted",
+            "All privileges are always inherited identically",
+            "Catalog grants only apply to the catalog name and never children",
+            "A comment grants read access"
+          ],
+          "answer": 0,
+          "explanation": "The Unity Catalog permission inheritance model governs how grants on parent securables can apply to descendants. Verify the privilege and object-type rules in the current permissions documentation.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
+        },
+        {
+          "id": "s2-sec7-q3",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Comments vs permissions",
+          "prompt": "A data engineering team is working with shipments. A table owner adds a descriptive comment to a table. What does that action do?",
+          "choices": [
+            "Adds metadata for discovery but does not itself grant a user access",
+            "Grants SELECT to all workspace users",
+            "Creates an ABAC policy",
+            "Changes the table’s storage format"
+          ],
+          "answer": 0,
+          "explanation": "Comments are descriptive metadata; access is controlled through Unity Catalog privileges, ownership, and applicable policies. Metadata should not be confused with authorization.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+        },
+        {
+          "id": "s2-sec7-q4",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Governed tags",
+          "prompt": "A data engineering team is working with inventory. A team wants consistent classification labels across governed objects in an account. Which kind of tag is relevant to centralized policy and governance workflows?",
+          "choices": [
+            "Unity Catalog governed tags",
+            "Notebook widget values",
+            "Job run tags only",
+            "SQL aliases"
+          ],
+          "answer": 0,
+          "explanation": "Governed tags are managed through Unity Catalog and can be used to classify securable objects and support tag-based ABAC policy matching.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts"
+        },
+        {
+          "id": "s2-sec7-q5",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Access model",
+          "prompt": "A data engineering team is working with subscriptions. A reviewer asks whether a tag alone grants permission to query a table. What is the accurate response?",
+          "choices": [
+            "No; tags provide metadata/attributes, while access is controlled by grants and applicable policies",
+            "Yes; every tag grants SELECT",
+            "Yes; comments inherit privileges",
+            "No; only workspace admins can query tables"
+          ],
+          "answer": 0,
+          "explanation": "Tags describe attributes and can be inputs to ABAC policies, but merely attaching a tag is not equivalent to granting a privilege.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control"
+        },
+        {
+          "id": "s2-sec9-q1",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Partitioning and grain",
+          "prompt": "A data engineering team is working with inventory. A table is small and queries filter on several changing dimensions. What should guide the decision to partition?",
+          "choices": [
+            "Table size, data grain, and query access patterns; avoid reflexive high-cardinality partitioning",
+            "Always partition by every column",
+            "Partition only by a random identifier",
+            "Use one partition per row"
+          ],
+          "answer": 0,
+          "explanation": "The exam objective calls for mapping partitioning to data grain and aligning layout to access patterns. Choose based on workload and table scale; excessive or high-cardinality partitions can create overhead.",
+          "source": "https://docs.databricks.com/aws/en/tables/partitions"
+        },
+        {
+          "id": "s2-sec9-q2",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Clustering and access patterns",
+          "prompt": "A data engineering team is working with subscriptions. A large table is queried with filters on different columns over time. Which table-layout approach should be evaluated for evolving access patterns?",
+          "choices": [
+            "Liquid Clustering",
+            "A fixed partition on every possible filter",
+            "A metric view as a storage layout",
+            "A job repair"
+          ],
+          "answer": 0,
+          "explanation": "Liquid Clustering supports adaptive data organization and is intended to simplify layout management for changing access patterns. Compare it with partitioning and ZORDER using current table and workload guidance.",
+          "source": "https://docs.databricks.com/aws/en/delta/clustering"
+        },
+        {
+          "id": "s2-sec9-q3",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Compaction",
+          "prompt": "A data engineering team is working with shipments. A table has accumulated many small data files, increasing overhead for reads. Which maintenance action should the team consider?",
+          "choices": [
+            "Compaction/OPTIMIZE, with settings appropriate to the table layout",
+            "Add more JSON columns",
+            "Disable all statistics",
+            "Create a row filter"
+          ],
+          "answer": 0,
+          "explanation": "Compaction combines small files to improve file sizes and reduce overhead. The precise optimization approach depends on table type and features such as liquid clustering and predictive optimization.",
+          "source": "https://docs.databricks.com/aws/en/delta/optimize"
+        },
+        {
+          "id": "s2-sec9-q4",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Dimensional modeling",
+          "prompt": "A data engineering team is working with inventory. An analytical model needs stable keys for facts and dimensions and efficient slicing by business entities. What modeling approach should be considered?",
+          "choices": [
+            "A dimensional model with fact and dimension tables",
+            "One unstructured text column for all measures",
+            "A separate workspace for each dimension",
+            "A streaming checkpoint as a schema"
+          ],
+          "answer": 0,
+          "explanation": "The guide explicitly includes dimensional models for analytical workloads. Facts represent measurable events and dimensions provide descriptive context; choose the grain and keys to fit the business questions.",
+          "source": "https://docs.databricks.com/aws/en/lakehouse-architecture/data-mesh"
+        },
+        {
+          "id": "s2-sec9-q5",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Metric Views",
+          "prompt": "A data engineering team is working with subscriptions. Several teams need one governed, reusable definition of net revenue for analytics. Which feature named in the guide is designed for reusable metric definitions?",
+          "choices": [
+            "Unity Catalog Metric Views",
+            "A notebook display cell",
+            "A streaming watermark",
+            "A Delta cache"
+          ],
+          "answer": 0,
+          "explanation": "Unity Catalog Metric Views provide governed, reusable metric definitions. Materialized views serve a different purpose: precomputing query results for refreshable performance.",
+          "source": "https://docs.databricks.com/aws/en/metric-views"
         }
       ]
     },
@@ -1830,7 +2280,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q2",
@@ -1845,7 +2295,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q3",
@@ -1860,7 +2310,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q4",
@@ -1875,7 +2325,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q5",
@@ -1890,7 +2340,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q6",
@@ -1905,7 +2355,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q7",
@@ -1920,7 +2370,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q8",
@@ -1935,7 +2385,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q9",
@@ -1950,7 +2400,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q10",
@@ -1965,7 +2415,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q11",
@@ -1980,7 +2430,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q12",
@@ -1995,7 +2445,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s3q13",
@@ -2010,7 +2460,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q14",
@@ -2025,7 +2475,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q15",
@@ -2040,7 +2490,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q16",
@@ -2055,7 +2505,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q17",
@@ -2070,7 +2520,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q18",
@@ -2085,7 +2535,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q19",
@@ -2100,7 +2550,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q20",
@@ -2115,7 +2565,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q21",
@@ -2130,7 +2580,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q22",
@@ -2145,7 +2595,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q23",
@@ -2160,7 +2610,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q24",
@@ -2175,7 +2625,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q25",
@@ -2190,7 +2640,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q26",
@@ -2205,7 +2655,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q27",
@@ -2220,7 +2670,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s3q28",
@@ -2235,7 +2685,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q29",
@@ -2250,7 +2700,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q30",
@@ -2265,7 +2715,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q31",
@@ -2280,7 +2730,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q32",
@@ -2295,7 +2745,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q33",
@@ -2310,7 +2760,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q34",
@@ -2325,7 +2775,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q35",
@@ -2340,7 +2790,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q36",
@@ -2355,7 +2805,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q37",
@@ -2370,7 +2820,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q38",
@@ -2385,7 +2835,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q39",
@@ -2400,7 +2850,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q40",
@@ -2415,7 +2865,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q41",
@@ -2430,7 +2880,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q42",
@@ -2445,7 +2895,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s3q43",
@@ -2460,7 +2910,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q44",
@@ -2475,7 +2925,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q45",
@@ -2490,7 +2940,7 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q46",
@@ -2505,7 +2955,7 @@
           "answer": 0,
           "explanation": "Liquid clustering is designed to optimize data layout around query access patterns and allows clustering keys to change without rewriting all existing data. Evaluate table size and workload before choosing layout techniques.",
           "source": "https://docs.databricks.com/aws/en/delta/clustering",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q47",
@@ -2520,7 +2970,7 @@
           "answer": 0,
           "explanation": "A watermark on event time establishes a lateness threshold for stateful operations and helps bound state. A trigger controls when micro-batches run; checkpointing stores recovery information. Neither substitutes for an event-time watermark.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q48",
@@ -2535,7 +2985,7 @@
           "answer": 0,
           "explanation": "The exam guide calls the capability OpenSharing (Databricks-to-Databricks and Databricks-to-Open). Databricks documentation currently lists OpenSharing as the product name for Delta Sharing. Confirm sharing mode and recipient requirements in the docs.",
           "source": "https://docs.databricks.com/aws/en/resources/product-name-changes",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q49",
@@ -2550,7 +3000,7 @@
           "answer": 0,
           "explanation": "Lakeflow pipelines' AUTO CDC APIs support SCD Type 2, which retains history. SCD Type 1 updates records directly and does not retain prior versions. The guide uses AUTO CDC; APPLY CHANGES remains available but is the older API name.",
           "source": "https://docs.databricks.com/aws/en/ldp/cdc",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q50",
@@ -2565,7 +3015,7 @@
           "answer": 0,
           "explanation": "Unity Catalog privileges and ownership control access to securable objects. Follow least privilege by granting only the privileges needed for the analyst's task; administrative roles have broader scope.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q51",
@@ -2580,7 +3030,7 @@
           "answer": 1,
           "explanation": "A materialized view is suited to query-defined results such as aggregates, including refreshes that account for source changes. A streaming table is a stronger fit for incremental ingestion and append-oriented streaming data. Consider freshness, refresh behavior, and cost when choosing.",
           "source": "https://docs.databricks.com/aws/en/ldp/best-practices",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q52",
@@ -2595,7 +3045,7 @@
           "answer": 0,
           "explanation": "Lakehouse Federation lets Databricks query supported external data sources through Unity Catalog connections and foreign catalogs. Availability and pushdown behavior vary by source, so check the source-specific documentation.",
           "source": "https://docs.databricks.com/aws/en/query-federation/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q53",
@@ -2610,7 +3060,7 @@
           "answer": 0,
           "explanation": "The query profile provides execution details that help identify bottlenecks such as scan, join, and shuffle behavior. Pair it with Spark UI or other diagnostics when investigating workload issues.",
           "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q54",
@@ -2625,7 +3075,7 @@
           "answer": 0,
           "explanation": "Unity Catalog ABAC uses governed tags to match objects and apply centralized policies across tables. Databricks recommends ABAC for consistent policy enforcement at scale; table-level masks remain useful for one-table logic.",
           "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
-          "section": "6 · Security"
+          "section": "Section 6: Ensuring Data Security and Compliance (8%)"
         },
         {
           "id": "s3q55",
@@ -2640,7 +3090,7 @@
           "answer": 0,
           "explanation": "Declarative Automation Bundles define resources and targets in configuration and support repeatable deployment through Databricks developer tools such as the CLI. The former name was Databricks Asset Bundles.",
           "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/",
-          "section": "8 · Debugging & Deploying"
+          "section": "Section 8: Debugging and Deploying (10%)"
         },
         {
           "id": "s3q56",
@@ -2655,7 +3105,7 @@
           "answer": 0,
           "explanation": "Auto Loader incrementally processes files arriving in cloud storage and is commonly used with Lakeflow pipelines for scalable ingestion.",
           "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
-          "section": "2 · Ingestion"
+          "section": "Section 2: Data Ingestion & Acquisition (12%)"
         },
         {
           "id": "s3q57",
@@ -2670,7 +3120,7 @@
           "answer": 0,
           "explanation": "Databricks system tables include records for jobs and tasks that can be queried to analyze performance and costs. Check the specific system-table reference for schema, permissions, and retention.",
           "source": "https://docs.databricks.com/aws/en/admin/system-tables/jobs",
-          "section": "4 · Monitoring"
+          "section": "Section 4: Monitoring and Alerting (10%)"
         },
         {
           "id": "s3q58",
@@ -2685,7 +3135,7 @@
           "answer": 0,
           "explanation": "Structured Streaming checkpoints retain source offsets and state needed to recover a query after restart. Use a stable checkpoint location and follow the documented constraints when changing a query.",
           "source": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
         },
         {
           "id": "s3q59",
@@ -2700,7 +3150,7 @@
           "answer": 0,
           "explanation": "Deletion vectors record modified or deleted rows in metadata so operations such as MERGE, UPDATE, and DELETE can avoid immediately rewriting full Parquet files. Delta tables must have deletion vectors enabled, and compatibility should be checked.",
           "source": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors/",
-          "section": "5 · Cost & Performance"
+          "section": "Section 5: Cost & Performance Optimization (15%)"
         },
         {
           "id": "s3q60",
@@ -2715,7 +3165,232 @@
           "answer": 0,
           "explanation": "Lakeflow Jobs supports control-flow tasks such as if/else branching and for each loops. Expectations are pipeline data-quality rules; alerts monitor query results; tags add metadata.",
           "source": "https://docs.databricks.com/aws/en/jobs",
-          "section": "1 · Developing Code"
+          "section": "Section 1: Developing Code for Data Processing using Python and SQL (23%)"
+        },
+        {
+          "id": "s3-sec3-q1",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Window functions",
+          "prompt": "A data engineering team is working with usage events. An analyst needs a running total of sales for each account ordered by event date, while retaining every input row. Which SQL pattern fits?",
+          "choices": [
+            "GROUP BY account_id",
+            "SUM(sales) OVER (PARTITION BY account_id ORDER BY event_time)",
+            "DISTINCT account_id",
+            "A global LIMIT"
+          ],
+          "answer": 1,
+          "explanation": "A window aggregate computes a value across related rows while preserving row-level output. Partitioning by account and ordering by event time defines the running sequence.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-window"
+        },
+        {
+          "id": "s3-sec3-q2",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "VARIANT parsing",
+          "prompt": "A data engineering team is working with claims. A JSON payload has optional, changing fields. The team wants to retain semi-structured values and extract a typed field when present. Which approach is appropriate?",
+          "choices": [
+            "Store the payload as VARIANT and use supported variant functions such as variant_get",
+            "Cast every payload to a fixed-width integer",
+            "Use a watermark to parse JSON",
+            "Create one table per JSON key"
+          ],
+          "answer": 0,
+          "explanation": "VARIANT is designed to represent semi-structured data. Functions such as parse_json and variant_get support parsing and extracting values; choose casts and handling based on the field shape.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/variant-type"
+        },
+        {
+          "id": "s3-sec3-q3",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Data quality expectations",
+          "prompt": "A data engineering team is working with orders. A Lakeflow pipeline must discard invalid rows that fail a required constraint while allowing valid records to continue. Which mechanism is designed for this?",
+          "choices": [
+            "A pipeline expectation configured to drop failing records",
+            "A query profile",
+            "A job repair",
+            "A Unity Catalog comment"
+          ],
+          "answer": 0,
+          "explanation": "Lakeflow pipeline expectations define data quality constraints and can be configured to warn, drop records, or fail the update depending on the policy.",
+          "source": "https://docs.databricks.com/aws/en/ldp/expectations"
+        },
+        {
+          "id": "s3-sec3-q4",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "AI functions",
+          "prompt": "A data engineering team is working with usage events. A SQL pipeline should classify text using a supported model endpoint and store the result alongside each input row. Which capability should be evaluated?",
+          "choices": [
+            "The ai_query function",
+            "A SQL warehouse alert",
+            "A governed tag",
+            "A cluster log"
+          ],
+          "answer": 0,
+          "explanation": "The guide explicitly includes AI functions such as ai_query for model inference in data pipelines. Check the current function requirements, endpoint support, and permissions before use.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query"
+        },
+        {
+          "id": "s3-sec3-q5",
+          "section": "Section 3: Data Manipulation (12%)",
+          "objective": "Join strategy",
+          "prompt": "A data engineering team is working with claims. A large fact table is joined to a small dimension table. The team is investigating the physical execution plan and possible shuffle cost. Which action is appropriate?",
+          "choices": [
+            "Inspect the query profile and Spark plan for join strategy and shuffle",
+            "Add a table comment",
+            "Increase the watermark delay",
+            "Enable a column mask"
+          ],
+          "answer": 0,
+          "explanation": "The exam guide includes advanced joins and query-profile analysis. Inspect the actual plan and profile rather than assuming a join strategy; performance depends on sizes, statistics, and runtime behavior.",
+          "source": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+        },
+        {
+          "id": "s3-sec7-q1",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Tags and discovery",
+          "prompt": "A data engineering team is working with usage events. A catalog user needs to understand a table’s business meaning and sensitivity from Catalog Explorer. Which metadata mechanisms are named in the exam objective?",
+          "choices": [
+            "Unity Catalog tags and comments",
+            "Job parameters only",
+            "A checkpoint and watermark",
+            "A query profile"
+          ],
+          "answer": 0,
+          "explanation": "Unity Catalog tags and comments add metadata to securable objects and can improve discoverability. Tags also have governance use cases; comments provide descriptive context.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+        },
+        {
+          "id": "s3-sec7-q2",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Privilege inheritance",
+          "prompt": "A data engineering team is working with claims. A principal receives a privilege on a catalog. What should an engineer understand before relying on access to child objects?",
+          "choices": [
+            "Unity Catalog privilege inheritance rules and the specific privilege granted",
+            "All privileges are always inherited identically",
+            "Catalog grants only apply to the catalog name and never children",
+            "A comment grants read access"
+          ],
+          "answer": 0,
+          "explanation": "The Unity Catalog permission inheritance model governs how grants on parent securables can apply to descendants. Verify the privilege and object-type rules in the current permissions documentation.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
+        },
+        {
+          "id": "s3-sec7-q3",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Comments vs permissions",
+          "prompt": "A data engineering team is working with orders. A table owner adds a descriptive comment to a table. What does that action do?",
+          "choices": [
+            "Adds metadata for discovery but does not itself grant a user access",
+            "Grants SELECT to all workspace users",
+            "Creates an ABAC policy",
+            "Changes the table’s storage format"
+          ],
+          "answer": 0,
+          "explanation": "Comments are descriptive metadata; access is controlled through Unity Catalog privileges, ownership, and applicable policies. Metadata should not be confused with authorization.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/tags"
+        },
+        {
+          "id": "s3-sec7-q4",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Governed tags",
+          "prompt": "A data engineering team is working with usage events. A team wants consistent classification labels across governed objects in an account. Which kind of tag is relevant to centralized policy and governance workflows?",
+          "choices": [
+            "Unity Catalog governed tags",
+            "Notebook widget values",
+            "Job run tags only",
+            "SQL aliases"
+          ],
+          "answer": 0,
+          "explanation": "Governed tags are managed through Unity Catalog and can be used to classify securable objects and support tag-based ABAC policy matching.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts"
+        },
+        {
+          "id": "s3-sec7-q5",
+          "section": "Section 7: Data Governance (5%)",
+          "objective": "Access model",
+          "prompt": "A data engineering team is working with claims. A reviewer asks whether a tag alone grants permission to query a table. What is the accurate response?",
+          "choices": [
+            "No; tags provide metadata/attributes, while access is controlled by grants and applicable policies",
+            "Yes; every tag grants SELECT",
+            "Yes; comments inherit privileges",
+            "No; only workspace admins can query tables"
+          ],
+          "answer": 0,
+          "explanation": "Tags describe attributes and can be inputs to ABAC policies, but merely attaching a tag is not equivalent to granting a privilege.",
+          "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control"
+        },
+        {
+          "id": "s3-sec9-q1",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Partitioning and grain",
+          "prompt": "A data engineering team is working with usage events. A table is small and queries filter on several changing dimensions. What should guide the decision to partition?",
+          "choices": [
+            "Table size, data grain, and query access patterns; avoid reflexive high-cardinality partitioning",
+            "Always partition by every column",
+            "Partition only by a random identifier",
+            "Use one partition per row"
+          ],
+          "answer": 0,
+          "explanation": "The exam objective calls for mapping partitioning to data grain and aligning layout to access patterns. Choose based on workload and table scale; excessive or high-cardinality partitions can create overhead.",
+          "source": "https://docs.databricks.com/aws/en/tables/partitions"
+        },
+        {
+          "id": "s3-sec9-q2",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Clustering and access patterns",
+          "prompt": "A data engineering team is working with claims. A large table is queried with filters on different columns over time. Which table-layout approach should be evaluated for evolving access patterns?",
+          "choices": [
+            "Liquid Clustering",
+            "A fixed partition on every possible filter",
+            "A metric view as a storage layout",
+            "A job repair"
+          ],
+          "answer": 0,
+          "explanation": "Liquid Clustering supports adaptive data organization and is intended to simplify layout management for changing access patterns. Compare it with partitioning and ZORDER using current table and workload guidance.",
+          "source": "https://docs.databricks.com/aws/en/delta/clustering"
+        },
+        {
+          "id": "s3-sec9-q3",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Compaction",
+          "prompt": "A data engineering team is working with orders. A table has accumulated many small data files, increasing overhead for reads. Which maintenance action should the team consider?",
+          "choices": [
+            "Compaction/OPTIMIZE, with settings appropriate to the table layout",
+            "Add more JSON columns",
+            "Disable all statistics",
+            "Create a row filter"
+          ],
+          "answer": 0,
+          "explanation": "Compaction combines small files to improve file sizes and reduce overhead. The precise optimization approach depends on table type and features such as liquid clustering and predictive optimization.",
+          "source": "https://docs.databricks.com/aws/en/delta/optimize"
+        },
+        {
+          "id": "s3-sec9-q4",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Dimensional modeling",
+          "prompt": "A data engineering team is working with usage events. An analytical model needs stable keys for facts and dimensions and efficient slicing by business entities. What modeling approach should be considered?",
+          "choices": [
+            "A dimensional model with fact and dimension tables",
+            "One unstructured text column for all measures",
+            "A separate workspace for each dimension",
+            "A streaming checkpoint as a schema"
+          ],
+          "answer": 0,
+          "explanation": "The guide explicitly includes dimensional models for analytical workloads. Facts represent measurable events and dimensions provide descriptive context; choose the grain and keys to fit the business questions.",
+          "source": "https://docs.databricks.com/aws/en/lakehouse-architecture/data-mesh"
+        },
+        {
+          "id": "s3-sec9-q5",
+          "section": "Section 9: Data Modeling (5%)",
+          "objective": "Metric Views",
+          "prompt": "A data engineering team is working with claims. Several teams need one governed, reusable definition of net revenue for analytics. Which feature named in the guide is designed for reusable metric definitions?",
+          "choices": [
+            "Unity Catalog Metric Views",
+            "A notebook display cell",
+            "A streaming watermark",
+            "A Delta cache"
+          ],
+          "answer": 0,
+          "explanation": "Unity Catalog Metric Views provide governed, reusable metric definitions. Materialized views serve a different purpose: precomputing query results for refreshable performance.",
+          "source": "https://docs.databricks.com/aws/en/metric-views"
         }
       ]
     }
