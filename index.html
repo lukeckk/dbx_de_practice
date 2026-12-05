@@ -4,7 +4,70 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Databricks DE Pro · Practice</title>
   <style>
-    :root{color-scheme:light;--ink:#17212b;--muted:#617180;--line:#dce4ea;--blue:#146ef5;--pale:#eef5ff;--green:#137c55;--red:#bb3e38;--paper:#fff;--bg:#f5f7f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:920px;margin:0 auto;padding:36px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.brand{font-size:13px;font-weight:800;letter-spacing:.09em;color:#52616d;text-transform:uppercase}.tag{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}.hero{margin-bottom:24px}.hero h1{font-size:clamp(29px,5vw,43px);line-height:1.12;letter-spacing:-.04em;margin:0 0 10px}.hero p{color:var(--muted);margin:0;max-width:650px}.setbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 18px}.setbtn,.action{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer}.setbtn[aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}.meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin:0 2px 10px}.progress{height:5px;background:#e5ebef;border-radius:9px;overflow:hidden;margin-bottom:18px}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 5px 24px #2030400a}.objective{font-size:12px;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.07em}.card h2{font-size:21px;line-height:1.4;margin:10px 0 22px}.choices{display:grid;gap:10px}.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:white;border-radius:11px;padding:13px 15px;cursor:pointer;color:var(--ink);font:inherit}.choice:hover:not(:disabled){border-color:#8fb6fa;background:#f9fbff}.choice .letter{display:grid;place-items:center;min-width:25px;height:25px;border-radius:7px;background:#edf1f4;font-weight:700;font-size:13px}.choice.correct{border-color:#80c7a7;background:#f0faf5}.choice.correct .letter{background:#d7f2e4;color:var(--green)}.choice.wrong{border-color:#e2a5a2;background:#fff5f4}.choice.wrong .letter{background:#fbe2e0;color:var(--red)}.choice:disabled{cursor:default}.feedback{margin:16px 0 0;font-weight:700}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.explain{margin-top:14px;padding:16px;border-radius:11px;background:var(--pale);border:1px solid #d8e7ff}.explain p{margin:0 0 10px}.explain a{font-size:13px;color:#155fc8}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.action.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.action:disabled{opacity:.45;cursor:not-allowed}.foot{color:var(--muted);font-size:12px;margin-top:20px}.score{font-size:13px;color:var(--muted)}@media(max-width:600px){.wrap{padding:24px 15px}.top{align-items:flex-start}.card{padding:20px}.setbtn{flex:1}.controls .action{flex:1}}
+    :root {
+      color-scheme: light;
+      --paper: #f7f6f2;
+      --surface: #fffefa;
+      --ink: #222a32;
+      --muted: #75808a;
+      --line: #e2e4e4;
+      --blue: #587997;
+      --blue-soft: #eaf0f4;
+      --green: #39745d;
+      --red: #a95e5a;
+      --shadow: 0 12px 32px rgb(34 42 50 / 8%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, select { font: inherit; }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #385873; }
+    .wrap { width: min(100% - 40px, 920px); margin: 0 auto; padding: 34px 0 76px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; margin: 0 0 28px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+    .brand { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.03em; }
+    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 12px; }
+    .hero { margin: 10px 0 30px; }
+    .hero h1 { margin: 0; color: var(--ink); font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+    .hero p { max-width: 700px; margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .setbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
+    .setbtn, .action { padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+    .setbtn:hover, .action:hover:not(:disabled) { border-color: #becbd4; transform: translateY(-1px); }
+    .setbtn[aria-selected=true] { border-color: #d5e0e7; background: var(--blue-soft); color: #385873; }
+    #sectionSelect { display: block; width: 100%; max-width: 100%; margin: 6px 0 18px; padding: 10px 12px; border: 1px solid #d7dadd; border-radius: 10px; outline: 0; background: var(--surface); color: var(--ink); }
+    #sectionSelect:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgb(88 121 151 / 13%); }
+    label[for=sectionSelect] { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 10px; color: var(--muted); font-size: 13px; }
+    .score { color: var(--muted); font-size: 13px; }
+    .progress { height: 4px; margin-bottom: 18px; overflow: hidden; border-radius: 9px; background: #e8e9e5; }
+    .progress i { display: block; width: 0; height: 100%; background: var(--blue); transition: width .25s; }
+    .card { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); }
+    .objective { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .card h2 { margin: 12px 0 24px; color: var(--ink); font-size: 21px; line-height: 1.45; letter-spacing: -.02em; }
+    .choices { display: grid; gap: 9px; }
+    .choice { display: flex; width: 100%; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; line-height: 1.5; }
+    .choice:hover:not(:disabled) { border-color: #becbd4; background: #fbfbf8; }
+    .choice .letter { display: grid; min-width: 25px; height: 25px; place-items: center; border-radius: 7px; background: #ecefeb; color: #596873; font-size: 13px; font-weight: 700; }
+    .choice.correct { border-color: #a8c8b8; background: #f3f8f4; }
+    .choice.correct .letter { background: #e1eee6; color: var(--green); }
+    .choice.wrong { border-color: #dfc0bc; background: #fbf5f3; }
+    .choice.wrong .letter { background: #f1e5e2; color: var(--red); }
+    .choice:disabled { cursor: default; }
+    .feedback { margin: 16px 0 0; font-weight: 700; }
+    .feedback.good { color: var(--green); }
+    .feedback.bad { color: var(--red); }
+    .explain { margin-top: 14px; padding: 15px; border: 1px solid #dce4e6; border-radius: 10px; background: var(--blue-soft); }
+    .explain p { margin: 0 0 10px; }
+    .explain a { font-size: 13px; }
+    .controls { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+    .action.primary { border-color: var(--blue); background: var(--blue); color: white; }
+    .action.primary:hover:not(:disabled) { border-color: #385873; background: #385873; }
+    .action:disabled { opacity: .45; cursor: not-allowed; }
+    .foot { margin-top: 20px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 600px) { .wrap { width: min(100% - 30px, 920px); padding-top: 22px; } .top { align-items: flex-start; } .card { padding: 20px; } .setbtn { flex: 1; } .controls .action { flex: 1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
@@ -13,7 +76,7 @@
   <header class="hero"><h1>Practice with purpose.</h1><p>Choose a set, answer from memory, then reveal the explanation and official documentation. Questions are mapped to the exam guide objectives.</p></header>
   <nav class="setbar" id="sets" aria-label="Question sets"></nav>
   <label for="sectionSelect">Study section</label>
-  <select id="sectionSelect" style="display:block;margin:6px 0 16px;padding:10px;border:1px solid #dce4ea;border-radius:9px;background:#fff;font:inherit;max-width:100%;width:100%"></select>
+  <select id="sectionSelect"></select>
   <div class="meta"><span id="count"></span><span id="score" class="score"></span></div><div class="progress"><i id="bar"></i></div>
   <section class="card" aria-live="polite"><div class="objective" id="objective"></div><h2 id="prompt"></h2><div class="choices" id="choices"></div><div id="result" aria-live="polite"></div><div class="controls"><button class="action" id="prev">← Previous</button><button class="action primary" id="next">Next →</button></div></section>
   <p class="foot">Explanations include source links for verification. Product behavior can vary by cloud, runtime, and feature availability; follow the linked documentation for current details.</p>
