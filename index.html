@@ -73,7 +73,7 @@
 <body>
 <main class="wrap">
   <div class="top"><div class="brand">Databricks certification prep</div><div class="tag">All 9 sections · 3 sets</div></div>
-  <header class="hero"><h1>Practice with purpose.</h1><p>Choose a set, answer from memory, then reveal the explanation and official documentation. Questions are mapped to the exam guide objectives.</p></header>
+  <header class="hero"><h1>Practice with purpose.</h1><p>Choose a set, answer from memory, then reveal the explanation and official documentation. Questions are shuffled each time you open the page and mapped to the exam guide objectives.</p></header>
   <nav class="setbar" id="sets" aria-label="Question sets"></nav>
   <label for="sectionSelect">Study section</label>
   <select id="sectionSelect"></select>
@@ -85,7 +85,8 @@
 let data, setIndex=0, questionIndex=0, selected={}, sectionFilter='All sections';
 const $=id=>document.getElementById(id);
 const sections=['All sections','Section 1: Developing Code for Data Processing using Python and SQL (23%)','Section 2: Data Ingestion & Acquisition (12%)','Section 3: Data Manipulation (12%)','Section 4: Monitoring and Alerting (10%)','Section 5: Cost & Performance Optimization (15%)','Section 6: Ensuring Data Security and Compliance (8%)','Section 7: Data Governance (5%)','Section 8: Debugging and Deploying (10%)','Section 9: Data Modeling (5%)'];
-fetch('./practice-sets.json').then(r=>{if(!r.ok)throw Error('Could not load practice-sets.json');return r.json()}).then(d=>{data=d;renderSectionSelect();renderSets();render()}).catch(e=>{$('prompt').textContent='Could not load the question sets. Open this page through a local web server.';$('objective').textContent=e.message});
+function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+fetch('./practice-sets.json').then(r=>{if(!r.ok)throw Error('Could not load practice-sets.json');return r.json()}).then(d=>{data=d;data.sets.forEach(s=>{s.questions=shuffle(s.questions)});renderSectionSelect();renderSets();render()}).catch(e=>{$('prompt').textContent='Could not load the question sets. Open this page through a local web server.';$('objective').textContent=e.message});
 function pool(){const qs=data.sets[setIndex].questions;return sectionFilter==='All sections'?qs:qs.filter(q=>q.section===sectionFilter)}
 function key(){return `${setIndex}:${pool()[questionIndex]?.id}`}
 function renderSectionSelect(){$('sectionSelect').innerHTML=sections.map(s=>`<option value="${s}">${s}</option>`).join('');$('sectionSelect').value=sectionFilter}
