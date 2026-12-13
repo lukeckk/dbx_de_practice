@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Review · Databricks DE Pro Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="brand">Databricks certification prep</div>
+    <div class="toplinks"><a class="tag" href="./index.html">← Back to practice</a></div>
+  </div>
+  <header class="hero">
+    <h1>Review what you missed.</h1>
+    <p>Questions you answer incorrectly are saved in this browser. Retry them here, and remove each one once you have it down.</p>
+  </header>
+
+  <div class="notice" id="storageNotice" hidden>This browser is blocking storage (private mode or a privacy setting), so your list will be lost when you close the tab. Use Export to keep a copy.</div>
+
+  <div class="toolbar">
+    <button class="action" id="export">Export</button>
+    <button class="action" id="importBtn">Import</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <span class="spacer"></span>
+    <button class="action danger" id="clearAll">Clear all</button>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <section class="empty" id="empty" hidden>
+    <h2 id="emptyTitle">Nothing to review</h2>
+    <p id="emptyText">Wrong answers will show up here after you practice.</p>
+    <a class="action primary" href="./index.html">Start practicing</a>
+  </section>
+
+  <div id="quiz" hidden>
+    <div class="meta"><span id="count"></span><span id="score" class="score"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <section class="card" aria-live="polite">
+      <div class="objective" id="objective"></div>
+      <h2 id="prompt"></h2>
+      <div class="history" id="history"></div>
+      <div class="choices" id="choices"></div>
+      <div id="result"></div>
+      <div class="controls">
+        <button class="action" id="prev">← Previous</button>
+        <div class="group">
+          <button class="action quiet" id="retry" hidden>Try again</button>
+          <button class="action" id="remove">Remove from review</button>
+        </div>
+        <button class="action primary" id="next">Next →</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">Your review list is saved only in this browser on this device. Clearing site data removes it, so use Export to back it up or move it elsewhere.</p>
+</main>
+<script src="./store.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const letter = i => String.fromCharCode(65 + i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); };
+
+let byId = new Map(), list = [], index = 0, loaded = false;
+const answers = {};
+
+function buildList() {
+  list = ReviewStore.ids()
+    .filter(id => byId.has(id))
+    .sort((a, b) => {
+      const x = ReviewStore.get(a), y = ReviewStore.get(b);
+      return (y.count - x.count) || (y.last > x.last ? 1 : y.last < x.last ? -1 : 0);
+    });
+  index = 0;
+}
+
+function setStatus(msg) { $('status').textContent = msg || ''; }
+
+function showEmpty(title, text) {
+  $('quiz').hidden = true;
+  $('empty').hidden = false;
+  $('emptyTitle').textContent = title;
+  $('emptyText').textContent = text;
+}
+
+function render() {
+  $('storageNotice').hidden = ReviewStore.isPersistent();
+  const has = list.length > 0;
+  $('export').disabled = ReviewStore.count() === 0;
+  $('clearAll').disabled = ReviewStore.count() === 0;
+  if (!loaded) return;
+  if (!has) {
+    showEmpty('Nothing to review', ReviewStore.count() === 0
+      ? 'Wrong answers will show up here after you practice. Come back after a session.'
+      : 'None of the saved questions exist in the current question bank.');
+    return;
+  }
+  $('empty').hidden = true;
+  $('quiz').hidden = false;
+  index = Math.max(0, Math.min(index, list.length - 1));
+  const id = list[index], { q, setTitle } = byId.get(id), meta = ReviewStore.get(id), answer = answers[id];
+
+  $('count').textContent = `Review · Question ${index + 1} of ${list.length}`;
+  $('score').textContent = setTitle;
+  $('bar').style.width = `${(index + 1) / list.length * 100}%`;
+  $('objective').textContent = q.objective;
+  $('prompt').textContent = q.prompt;
+  $('history').textContent = `Missed ${meta.count}× · last missed ${when(meta.last)}`;
+  $('choices').innerHTML = q.choices.map((c, i) => {
+    const state = answer ? (i === q.answer ? 'correct' : i === answer.choice ? 'wrong' : '') : '';
+    return `<button class="choice ${state}" ${answer ? 'disabled' : ''} data-i="${i}"><span class="letter">${letter(i)}</span><span>${esc(c)}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+    if (answers[id]) return;
+    const choice = +b.dataset.i, correct = choice === q.answer;
+    answers[id] = { choice, correct };
+    if (!correct) ReviewStore.addWrong(id);
+    setStatus('');
+    render();
+  });
+
+  if (answer) {
+    $('result').innerHTML = `<div class="feedback ${answer.correct ? 'good' : 'bad'}">${answer.correct ? 'Correct.' : 'Not quite.'} ${answer.correct ? 'Remove it from review if you have it down.' : 'It stays in your review list.'}</div>` +
+      `<div class="explain"><p><b>Answer: ${letter(q.answer)}.</b> ${esc(q.explanation)}</p><a href="${esc(q.source)}" target="_blank" rel="noopener">Open official Databricks documentation ↗</a></div>`;
+  } else {
+    $('result').innerHTML = '';
+  }
+
+  $('retry').hidden = !answer;
+  const rm = $('remove');
+  rm.textContent = answer && answer.correct ? 'Got it · remove from review' : 'Remove from review';
+  rm.classList.toggle('primary', !!(answer && answer.correct));
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === list.length - 1;
+}
+
+$('prev').onclick = () => { if (index > 0) { index--; setStatus(''); render(); } };
+$('next').onclick = () => { if (index < list.length - 1) { index++; setStatus(''); render(); } };
+$('retry').onclick = () => { delete answers[list[index]]; render(); };
+$('remove').onclick = () => {
+  const id = list[index];
+  ReviewStore.remove(id);
+  list.splice(index, 1);
+  delete answers[id];
+  setStatus('Removed from review.');
+  render();
+};
+
+$('clearAll').onclick = () => {
+  if (!confirm('Remove all saved wrong answers from this browser? This cannot be undone.')) return;
+  ReviewStore.clear();
+  list = [];
+  for (const k of Object.keys(answers)) delete answers[k];
+  setStatus('Review list cleared.');
+  render();
+};
+
+$('export').onclick = () => {
+  const blob = new Blob([ReviewStore.exportJson()], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'wrong-answers.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus('Exported wrong-answers.json.');
+};
+
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const merged = ReviewStore.importJson(await file.text(), new Set(byId.keys()));
+    buildList();
+    setStatus(`Imported ${merged} question${merged === 1 ? '' : 's'}.`);
+  } catch (err) {
+    setStatus(`Import failed: ${err.message}`);
+  }
+  render();
+};
+
+fetch('./practice-sets.json')
+  .then(r => { if (!r.ok) throw Error('Could not load practice-sets.json'); return r.json(); })
+  .then(d => {
+    for (const s of d.sets) for (const q of s.questions) byId.set(q.id, { q, setTitle: s.title });
+    loaded = true;
+    buildList();
+    render();
+  })
+  .catch(e => { loaded = false; showEmpty('Could not load questions', e.message + '. Open this page through a web server.'); });
+
+render();
+</script>
+</body>
+</html>
